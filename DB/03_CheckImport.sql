@@ -16,7 +16,9 @@ SELECT N'Units' AS [TableName], COUNT(*) AS [ActualRows], 1 AS [ExpectedRows] FR
 UNION ALL
 SELECT N'Products' AS [TableName], COUNT(*) AS [ActualRows], 30 AS [ExpectedRows] FROM dbo.[Products]
 UNION ALL
-SELECT N'Stocks' AS [TableName], COUNT(*) AS [ActualRows], 50 AS [ExpectedRows] FROM dbo.[Stocks]
+SELECT N'Stocks (known sizes)' AS [TableName], COUNT(*) AS [ActualRows], 50 AS [ExpectedRows] FROM dbo.[Stocks] WHERE Size IS NOT NULL
+UNION ALL
+SELECT N'Stocks (unspecified sizes)' AS [TableName], COUNT(*) AS [ActualRows], 12 AS [ExpectedRows] FROM dbo.[Stocks] WHERE Size IS NULL
 UNION ALL
 SELECT N'PickupPoints' AS [TableName], COUNT(*) AS [ActualRows], 36 AS [ExpectedRows] FROM dbo.[PickupPoints]
 UNION ALL

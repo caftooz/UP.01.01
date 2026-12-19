@@ -47,7 +47,7 @@ namespace ShoeShop.Windows
                 DescriptionTextBox.Text = p.Description;
                 ProductImage.Source = ImageFiles.LoadPhoto(p.Photo);
                 lines = new ObservableCollection<SizeLine>(id.HasValue
-                    ? db.Stocks.Where(x => x.ProductId == p.Id).ToList().Select(x => new SizeLine { Size = x.Size, Quantity = x.Quantity })
+                    ? db.Stocks.Where(x => x.ProductId == p.Id && x.Size.HasValue).ToList().Select(x => new SizeLine { Size = x.Size.Value, Quantity = x.Quantity })
                     : Enumerable.Empty<SizeLine>());
                 StockGrid.ItemsSource = lines;
             }
@@ -116,9 +116,21 @@ namespace ShoeShop.Windows
                         if (!productId.HasValue)
                             db.Products.Add(p);
                         db.SaveChanges();
-                        db.Stocks.RemoveRange(db.Stocks.Where(x => x.ProductId == p.Id).ToList());
-                        db.SaveChanges();
-                        foreach (var line in lines)
+                        // Сохраняем ID существующих размеров: на них могут ссылаться заказы.
+                        var stocks = db.Stocks.Where(x => x.ProductId == p.Id && x.Size.HasValue).ToList();
+                        foreach (var stock in stocks)
+                        {
+                            var line = lines.FirstOrDefault(x => x.Size == stock.Size.Value);
+                            if (line != null)
+                                stock.Quantity = line.Quantity;
+                            else
+                            {
+                                if (db.OrderItems.Any(x => x.StockId == stock.Id))
+                                    throw new InvalidOperationException("Размер " + stock.Size + " присутствует в заказе. Установите остаток 0 вместо удаления.");
+                                db.Stocks.Remove(stock);
+                            }
+                        }
+                        foreach (var line in lines.Where(x => !stocks.Any(s => s.Size == x.Size)))
                             db.Stocks.Add(new Stock { ProductId = p.Id, Size = line.Size, Quantity = line.Quantity });
                         db.SaveChanges();
                         tx.Commit();
@@ -152,7 +164,7 @@ namespace ShoeShop.Windows
                     var p = db.Products.Find(productId.Value);
                     if (p == null)
                         throw new InvalidOperationException("Товар не найден.");
-                    if (db.OrderItems.Any(x => x.ProductId == p.Id))
+                    if (db.OrderItems.Any(x => db.Stocks.Any(s => s.Id == x.StockId && s.ProductId == p.Id)))
                     {
                         Dialogs.Warn("Товар присутствует в заказе. Удаление запрещено.");
                         return;
