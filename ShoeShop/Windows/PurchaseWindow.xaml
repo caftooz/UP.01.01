@@ -1,0 +1,21 @@
+<Window x:Class="ShoeShop.Windows.PurchaseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Расчёт закупки" Width="520" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        FontFamily="{StaticResource ApplicationFontFamily}" FontSize="17"
+        Background="{StaticResource PrimaryBackground}">
+    <StackPanel Margin="18">
+        <TextBlock Text="Товар" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="ProductsBox" SelectionChanged="ProductChanged" MaxDropDownHeight="240"/>
+        <TextBlock x:Name="Details" TextWrapping="Wrap" Margin="4,10"/>
+        <TextBlock Text="Количество пар" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="CountBox" TextChanged="CountChanged"/>
+        <TextBlock x:Name="Result" Margin="4,12" FontWeight="Bold" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite"/>
+        <WrapPanel HorizontalAlignment="Right">
+            <Button Content="Рассчитать" IsDefault="True" Click="Calculate_Click"/>
+            <Button Content="Закрыть" IsCancel="True"/>
+        </WrapPanel>
+    </StackPanel>
+</Window>

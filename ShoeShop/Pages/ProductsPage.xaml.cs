@@ -20,6 +20,7 @@ namespace ShoeShop.Pages
         {
             InitializeComponent();
             FilterPanel.Visibility = SessionService.CanFilterProducts ? Visibility.Visible : Visibility.Collapsed;
+            PurchaseButton.Visibility = SessionService.CanCalculatePurchase ? Visibility.Visible : Visibility.Collapsed;
             AddButton.Visibility = SessionService.CanManageProducts ? Visibility.Visible : Visibility.Collapsed;
             Dialogs.Run(() =>
             {
@@ -62,6 +63,17 @@ namespace ShoeShop.Pages
                     query = query.OrderByDescending(p => p.Quantity);
             }
             ProductList.ItemsSource = query.ToList();
+        }
+
+        private void Purchase_Click(object sender, RoutedEventArgs e)
+        {
+            if (!SessionService.CanCalculatePurchase)
+                return;
+            Dialogs.Run(() =>
+            {
+                var window = new PurchaseWindow(products) { Owner = Window.GetWindow(this) };
+                window.ShowDialog();
+            });
         }
 
         private void Add_Click(object sender, RoutedEventArgs e) => OpenEditor(null);

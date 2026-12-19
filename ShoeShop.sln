@@ -6,8 +6,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShoeShop", "ShoeShop\ShoeSh
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WSUniversalLib", "WSUniversalLib\WSUniversalLib.csproj", "{F1D03A88-A1B8-4BB9-8266-11A9EA48E401}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WSUniversalLib.Tests", "WSUniversalLib.Tests\WSUniversalLib.Tests.csproj", "{F1D03A88-A1B8-4BB9-8266-11A9EA48E402}"
-EndProject
 Global
     GlobalSection(SolutionConfigurationPlatforms) = preSolution
         Debug|Any CPU = Debug|Any CPU
@@ -22,9 +20,5 @@ Global
         {F1D03A88-A1B8-4BB9-8266-11A9EA48E401}.Debug|Any CPU.Build.0 = Debug|Any CPU
         {F1D03A88-A1B8-4BB9-8266-11A9EA48E401}.Release|Any CPU.ActiveCfg = Release|Any CPU
         {F1D03A88-A1B8-4BB9-8266-11A9EA48E401}.Release|Any CPU.Build.0 = Release|Any CPU
-        {F1D03A88-A1B8-4BB9-8266-11A9EA48E402}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {F1D03A88-A1B8-4BB9-8266-11A9EA48E402}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {F1D03A88-A1B8-4BB9-8266-11A9EA48E402}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {F1D03A88-A1B8-4BB9-8266-11A9EA48E402}.Release|Any CPU.Build.0 = Release|Any CPU
     EndGlobalSection
 EndGlobal

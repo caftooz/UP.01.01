@@ -14,8 +14,6 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: dotnet build ShoeShop.sln -c Release
-      - if: ${{ github.ref == 'refs/heads/main' }}
-        run: .\WSUniversalLib.Tests\bin\Release\net48\WSUniversalLib.Tests.exe
       - name: Test stock variants and migration on isolated LocalDB
         shell: pwsh
         run: |

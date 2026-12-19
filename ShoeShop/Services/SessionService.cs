@@ -13,6 +13,7 @@ namespace ShoeShop.Services
         public static bool IsAdmin => Role == "Администратор";
         public static bool IsManager => Role == "Менеджер";
         public static bool CanFilterProducts => IsAdmin || IsManager;
+        public static bool CanCalculatePurchase => IsAdmin || IsManager;
         public static bool CanViewOrders => IsAdmin || IsManager;
         public static bool CanManageProducts => IsAdmin;
         public static bool CanManageOrders => IsAdmin;

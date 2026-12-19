@@ -13,6 +13,7 @@
                     <ComboBoxItem Content="Остаток ↓"/>
                 </ComboBox>
             </WrapPanel>
+            <Button x:Name="PurchaseButton" Content="Рассчитать закупку" Click="Purchase_Click" Visibility="Collapsed"/>
             <Button x:Name="AddButton" Content="Добавить товар" Click="Add_Click"/>
         </WrapPanel>
         <ListBox x:Name="ProductList" BorderThickness="0" Background="{StaticResource PrimaryBackground}"
