@@ -59,4 +59,6 @@
 
 ## Библиотека расчёта закупки
 
+Отдельный репозиторий по заданию: [WSUniversalLib](https://github.com/caftooz/WSUniversalLib).
+
 `WSUniversalLib` — проект библиотеки классов .NET Framework 4.8, подключённый к ShoeShop через ProjectReference. При сборке решения создаётся WSUniversalLib.dll. Метод `new WSUniversalLib.Calculation().GetQuantityForOrder(3, 1, 15, 200f, 10f)` возвращает 5552; discount — процент от 0 до 100. Проект WSUniversalLib.Tests содержит консольные проверки без сторонних пакетов; запускается отдельно.
