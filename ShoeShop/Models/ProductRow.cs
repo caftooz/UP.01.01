@@ -12,13 +12,14 @@ namespace ShoeShop.Models
         public int Quantity { get; set; }
         public string Sizes { get; set; }
         public string Heading => Category + " | " + Product.Name;
-        public string Description => "Артикул: " + Product.Article + "\nОписание: " + Product.Description +
+        public string Article => "Артикул: " + Product.Article;
+        public string Description => "Описание товара: " + Product.Description +
             "\nПроизводитель: " + Manufacturer + "\nПоставщик: " + Supplier;
         public string StockText => "Единица измерения: " + Unit + "\nКоличество на складе: " + Quantity +
             "\nРазмерный ряд: " + Product.SizeRange + "; остатки: " + Sizes;
         public string Price => Product.Price.ToString("N2") + " ₽";
         public string DiscountedPrice => (Product.Price * (100 - Product.Discount) / 100m).ToString("N2") + " ₽";
-        public string DiscountText => "Скидка\n" + Product.Discount + "%";
+        public string DiscountText => "Действующая скидка\n" + Product.Discount + "%";
         public bool HasDiscount => Product.Discount > 0;
         public bool HasLargeDiscount => Product.Discount > 15;
         public BitmapImage Photo { get; set; }

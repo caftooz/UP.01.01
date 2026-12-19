@@ -52,7 +52,7 @@ CREATE TABLE dbo.Products (
 CREATE TABLE dbo.Stocks (
     [Id] int IDENTITY(1,1) PRIMARY KEY,
     [ProductId] int NOT NULL REFERENCES dbo.Products(Id),
-    [Size] int NOT NULL,
+    [Size] int NULL,
     [Quantity] int NOT NULL
 );
 CREATE TABLE dbo.PickupPoints (
@@ -75,12 +75,12 @@ CREATE TABLE dbo.Orders (
 CREATE TABLE dbo.OrderItems (
     [Id] int IDENTITY(1,1) PRIMARY KEY,
     [OrderId] int NOT NULL REFERENCES dbo.Orders(Id),
-    [ProductId] int NOT NULL REFERENCES dbo.Products(Id),
+    [StockId] int NOT NULL REFERENCES dbo.Stocks(Id),
     [Quantity] int NOT NULL
 );
 ALTER TABLE Products ADD CONSTRAINT UQ_Products_Article UNIQUE(Article), CONSTRAINT CK_Products_Price CHECK(Price>=0), CONSTRAINT CK_Products_Discount CHECK(Discount BETWEEN 0 AND 100);
 ALTER TABLE Users ADD CONSTRAINT UQ_Users_Login UNIQUE(Login);
-ALTER TABLE Stocks ADD CONSTRAINT UQ_Stocks_Size UNIQUE(ProductId,Size), CONSTRAINT CK_Stocks_Quantity CHECK(Quantity>=0 AND Size>0);
-ALTER TABLE OrderItems ADD CONSTRAINT UQ_OrderItems_Product UNIQUE(OrderId,ProductId), CONSTRAINT CK_OrderItems_Quantity CHECK(Quantity>0);
+ALTER TABLE Stocks ADD CONSTRAINT UQ_Stocks_Size UNIQUE(ProductId,Size), CONSTRAINT CK_Stocks_Quantity CHECK(Quantity>=0 AND ((Size IS NULL AND Quantity=0) OR (Size IS NOT NULL AND Size>0)));
+ALTER TABLE OrderItems ADD CONSTRAINT UQ_OrderItems_Stock UNIQUE(OrderId,StockId), CONSTRAINT CK_OrderItems_Quantity CHECK(Quantity>0);
 COMMIT;
 GO
