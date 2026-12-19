@@ -16,3 +16,13 @@ jobs:
       - run: dotnet build ShoeShop.sln -c Release
       - if: ${{ github.ref == 'refs/heads/main' }}
         run: .\WSUniversalLib.Tests\bin\Release\net48\WSUniversalLib.Tests.exe
+      - name: Test stock variants and migration on isolated LocalDB
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          sqllocaldb create ShoeShopCI -s
+          if ($LASTEXITCODE -ne 0) { throw 'LocalDB startup failed' }
+          (Get-Content DB/04_MigrateOrderSizes.sql -Raw).Replace('USE ShoeShop;', 'USE ShoeShopLegacyTest;') |
+            Set-Content migration-test.sql -Encoding utf8
+          sqlcmd -S '(localdb)\ShoeShopCI' -E -C -b -f 65001 -i DB/Tests/OrderSizes.sql
+          if ($LASTEXITCODE -ne 0) { throw 'Order size checks failed' }
