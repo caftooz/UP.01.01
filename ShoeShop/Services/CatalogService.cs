@@ -12,7 +12,7 @@ namespace ShoeShop.Services
         {
             using (var db = new ShoeShopEntities())
             {
-                var stocks = db.Stocks.AsNoTracking().ToList().ToLookup(x => x.ProductId);
+                var stocks = db.Stocks.AsNoTracking().Where(s => s.Size.HasValue).ToList().ToLookup(x => x.ProductId);
                 var categories = db.Categories.ToDictionary(x => x.Id, x => x.Name);
                 var manufacturers = db.Manufacturers.ToDictionary(x => x.Id, x => x.Name);
                 var suppliers = db.Suppliers.ToDictionary(x => x.Id, x => x.Name);

@@ -30,22 +30,29 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="170"/>
-                                <ColumnDefinition/>
+                                <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="125"/>
                             </Grid.ColumnDefinitions>
-                            <Image Source="{Binding Photo}" Width="155" Height="110" Stretch="Uniform"/>
-                            <StackPanel Grid.Column="1">
-                                <TextBlock Text="{Binding Heading}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="4"/>
-                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="4"/>
-                                <WrapPanel Margin="4">
-                                    <TextBlock Text="Цена: " />
-                                    <TextBlock Text="{Binding Price}" Margin="0,0,8,0" Style="{StaticResource ProductPriceStyle}"/>
-                                    <TextBlock Text="{Binding DiscountedPrice}" Style="{StaticResource DiscountedPriceStyle}"/>
-                                </WrapPanel>
-                                <TextBlock Text="{Binding StockText}" TextWrapping="Wrap" Margin="4"/>
-                            </StackPanel>
-                            <TextBlock Grid.Column="2" Text="{Binding DiscountText}" TextAlignment="Center"
-                                       VerticalAlignment="Center" FontSize="21" TextWrapping="Wrap"/>
+                            <Border BorderBrush="{StaticResource PrimaryForeground}" BorderThickness="1" Padding="6" Margin="0,0,6,0">
+                                <Image Source="{Binding Photo}" Width="150" Height="110" Stretch="Uniform"/>
+                            </Border>
+                            <Border Grid.Column="1" BorderBrush="{StaticResource PrimaryForeground}" BorderThickness="1" Padding="8">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Heading}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Article}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                                    <WrapPanel>
+                                        <TextBlock Text="Цена: "/>
+                                        <TextBlock Text="{Binding Price}" Margin="0,0,8,0" Style="{StaticResource ProductPriceStyle}"/>
+                                        <TextBlock Text="{Binding DiscountedPrice}" Style="{StaticResource DiscountedPriceStyle}"/>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding StockText}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" BorderBrush="{StaticResource PrimaryForeground}" BorderThickness="1" Padding="6" Margin="6,0,0,0">
+                                <TextBlock Text="{Binding DiscountText}" TextAlignment="Center"
+                                           VerticalAlignment="Center" FontSize="17" TextWrapping="Wrap"/>
+                            </Border>
                         </Grid>
                     </Border>
                 </DataTemplate>

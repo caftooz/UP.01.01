@@ -15,7 +15,8 @@ namespace ShoeShop.Services
                 var people = db.People.ToDictionary(x => x.Id, x => x.FullName);
                 var addresses = db.PickupPoints.ToDictionary(x => x.Id, x => x.Address);
                 var statuses = db.Statuses.ToDictionary(x => x.Id, x => x.Name);
-                var names = db.Products.ToDictionary(x => x.Id, x => x.Article + " " + x.Name);
+                var products = db.Products.ToDictionary(x => x.Id);
+                var stocks = db.Stocks.ToDictionary(x => x.Id);
                 var items = db.OrderItems.ToList().ToLookup(x => x.OrderId);
                 return db.Orders.OrderBy(o => o.Id).ToList().Select(o => new OrderRow
                 {
@@ -26,7 +27,14 @@ namespace ShoeShop.Services
                     Code = o.PickupCode,
                     OrderDate = o.OrderDate?.ToString("dd.MM.yyyy") ?? "Не указана",
                     DeliveryDate = o.DeliveryDate.ToString("dd.MM.yyyy"),
-                    Items = string.Join("\n", items[o.Id].Select(x => names[x.ProductId] + " × " + x.Quantity))
+                    Articles = string.Join(", ", items[o.Id].Select(x => products[stocks[x.StockId].ProductId].Article).Distinct()),
+                    Items = string.Join("\n", items[o.Id].Select(x =>
+                    {
+                        var stock = stocks[x.StockId];
+                        var product = products[stock.ProductId];
+                        return product.Article + " " + product.Name + " — " +
+                            (stock.Size.HasValue ? "размер " + stock.Size.Value : "размер не указан") + " × " + x.Quantity;
+                    }))
                 }).ToList();
             }
         }

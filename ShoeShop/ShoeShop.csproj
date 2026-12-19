@@ -9,6 +9,7 @@
 </PropertyGroup>
 <ItemGroup>
 <PackageReference Include="EntityFramework" Version="6.4.4"/>
+<ProjectReference Include="..\WSUniversalLib\WSUniversalLib.csproj"/>
 <Reference Include="System.Configuration"/>
 <EmbeddedResource Include="Model.csdl" LogicalName="Model.csdl"/>
 <EmbeddedResource Include="Model.ssdl" LogicalName="Model.ssdl"/>

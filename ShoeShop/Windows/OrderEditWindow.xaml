@@ -42,12 +42,12 @@
                     <TextBox Grid.Row="6" Grid.Column="1" x:Name="CodeTextBox"/>
                 </Grid>
                 <TextBlock Text="Состав заказа" FontWeight="Bold" Margin="4,16,4,4"/>
-                <TextBlock Text="Выберите артикул и укажите количество. Для удаления строки выделите её и нажмите Delete."
+                <TextBlock Text="Выберите артикул с размером и укажите количество. Для удаления строки выделите её и нажмите Delete."
                            TextWrapping="Wrap" Margin="4,0,4,8"/>
                 <DataGrid x:Name="ItemsGrid" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True"
                           Height="210" Margin="4" SelectionUnit="FullRow">
                     <DataGrid.Columns>
-                        <DataGridComboBoxColumn x:Name="ArticleColumn" Header="Артикул" SelectedItemBinding="{Binding Article, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                        <DataGridComboBoxColumn x:Name="StockColumn" Header="Артикул и размер" DisplayMemberPath="Label" SelectedValuePath="Id" SelectedValueBinding="{Binding StockId, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
                         <DataGridTextColumn Header="Количество" FontFamily="{StaticResource ApplicationFontFamily}"
                                             Binding="{Binding Quantity, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True}" Width="140"/>
                     </DataGrid.Columns>

@@ -41,10 +41,18 @@ namespace ShoeShop.Windows
                 DeliveryDatePicker.SelectedDate = order.DeliveryDate;
                 CodeTextBox.Text = order.PickupCode.ToString();
                 var articles = db.Products.ToDictionary(x => x.Id, x => x.Article);
-                ArticleColumn.ItemsSource = articles.Values.OrderBy(x => x).ToList();
-                lines = new ObservableCollection<ItemLine>(id.HasValue
-                    ? db.OrderItems.Where(x => x.OrderId == order.Id).ToList().Select(x => new ItemLine { Article = articles[x.ProductId], Quantity = x.Quantity })
-                    : Enumerable.Empty<ItemLine>());
+                var existing = id.HasValue ? db.OrderItems.Where(x => x.OrderId == order.Id).ToList()
+                    : new System.Collections.Generic.List<OrderItem>();
+                var existingIds = existing.Select(x => x.StockId).ToList();
+                StockColumn.ItemsSource = db.Stocks.ToList()
+                    .Where(x => x.Size.HasValue || existingIds.Contains(x.Id))
+                    .OrderBy(x => articles[x.ProductId]).ThenBy(x => x.Size)
+                    .Select(x => new StockOption
+                    {
+                        Id = x.Id,
+                        Label = articles[x.ProductId] + " — " + (x.Size.HasValue ? "размер " + x.Size.Value : "размер не указан")
+                    }).ToList();
+                lines = new ObservableCollection<ItemLine>(existing.Select(x => new ItemLine { StockId = x.StockId, Quantity = x.Quantity }));
                 ItemsGrid.ItemsSource = lines;
             }
         }
@@ -72,11 +80,11 @@ namespace ShoeShop.Windows
                 var order = orderId.HasValue ? db.Orders.Find(orderId.Value) : new Order();
                 if (order == null)
                     throw new InvalidOperationException("Заказ больше не существует.");
-                var lookup = db.Products.ToList().ToDictionary(x => x.Article, x => x.Id, StringComparer.OrdinalIgnoreCase);
-                if (lines.Count == 0 || lines.Any(x => string.IsNullOrWhiteSpace(x.Article) ||
-                    !lookup.ContainsKey(x.Article.Trim()) || x.Quantity <= 0) ||
-                    lines.GroupBy(x => x.Article.Trim(), StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
-                    throw new InvalidOperationException("Введите существующие уникальные артикулы и положительные количества.");
+                var validIds = db.Stocks.Where(x => x.Size.HasValue).Select(x => x.Id).ToList();
+                if (lines.Count == 0 || lines.Any(x => !x.StockId.HasValue ||
+                    !validIds.Contains(x.StockId.Value) || x.Quantity <= 0) ||
+                    lines.GroupBy(x => x.StockId).Any(g => g.Count() > 1))
+                    throw new InvalidOperationException("Выберите существующий размер для каждой позиции, укажите положительное количество. Одинаковые артикул и размер не должны повторяться.");
                 using (var tx = db.Database.BeginTransaction())
                 {
                     order.PersonId = person;
@@ -91,7 +99,7 @@ namespace ShoeShop.Windows
                     db.OrderItems.RemoveRange(db.OrderItems.Where(x => x.OrderId == order.Id).ToList());
                     db.SaveChanges();
                     foreach (var line in lines)
-                        db.OrderItems.Add(new OrderItem { OrderId = order.Id, ProductId = lookup[line.Article.Trim()], Quantity = line.Quantity });
+                        db.OrderItems.Add(new OrderItem { OrderId = order.Id, StockId = line.StockId.Value, Quantity = line.Quantity });
                     db.SaveChanges();
                     tx.Commit();
                 }

@@ -10,7 +10,9 @@ namespace ShoeShop.Models
         public string DeliveryDate { get; set; }
         public int Code { get; set; }
         public string Items { get; set; }
-        public string Heading => "Заказ №" + Id;
+        public string Articles { get; set; }
+        public string Heading => "Артикул заказа: " + Articles;
+        public string Number => "Заказ №" + Id;
         public string StatusText => "Статус заказа: " + Status;
         public string AddressText => "Адрес пункта выдачи: " + Address;
         public string OrderDateText => "Дата заказа: " + OrderDate;
